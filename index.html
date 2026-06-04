@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doña Brilla — Brillar nunca fue tan fácil</title>
+<meta name="description" content="Productos de limpieza artesanal. Brillo garantizado en ollas, pisos y superficies. Caucasia, Antioquia.">
+<meta property="og:title" content="Doña Brilla — Brillar nunca fue tan fácil">
+<meta property="og:description" content="Crema limpiadora artesanal multiusos. Pide por WhatsApp.">
+<meta property="og:image" content="https://placehold.co/1200x630/1a4b8c/ffffff?text=Doña+Brilla">
+<meta property="og:url" content="https://donabrilla.netlify.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a4b8c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #1a4b8c;
+  --azul-dark: #0f2e5a;
+  --azul-light: #e8f0fb;
+  --crema: #f8f3e8;
+  --dorado: #c9921a;
+  --texto: #1c1c1c;
+  --texto-suave: #555;
+  --borde: #d0d8e8;
+  --radio: 16px;
+  --sombra: 0 4px 24px rgba(26,75,140,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Nunito',sans-serif; background:var(--crema); color:var(--texto); min-height:100vh; }
+
+/* SPLASH */
+#splash {
+  position:fixed; inset:0; z-index:9999;
+  background:var(--azul);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  transition:opacity 0.6s ease;
+}
+#splash.hide { opacity:0; pointer-events:none; }
+.splash-logo {
+  width:100px; height:100px; border-radius:50%; background:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:42px; font-weight:900; color:var(--azul);
+  box-shadow:0 0 0 6px rgba(255,255,255,0.2);
+  animation:pulso 1.4s ease-in-out infinite;
+}
+@keyframes pulso { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+.splash-titulo { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:white; text-align:center; }
+.splash-sub { font-size:14px; color:rgba(255,255,255,0.7); }
+.splash-dev { position:absolute; bottom:20px; font-size:11px; color:rgba(255,255,255,0.4); text-align:center; padding:0 20px; }
+
+/* HEADER */
+header { background:var(--azul); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.15); }
+.header-inner { max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px; }
+.header-logo { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color:white; }
+.header-logo span { color:#ffd166; }
+.btn-wa-header {
+  background:#25D366; color:white; border:none; border-radius:50px;
+  padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer;
+  display:flex; align-items:center; gap:6px; text-decoration:none;
+  font-family:'Nunito',sans-serif; transition:transform 0.15s;
+}
+.btn-wa-header:hover { background:#1ab955; transform:scale(1.04); }
+
+/* HERO */
+.hero {
+  background:linear-gradient(160deg, var(--azul) 55%, var(--azul-dark) 100%);
+  padding:40px 20px 60px; text-align:center; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; bottom:-2px; left:0; right:0; height:40px;
+  background:var(--crema); clip-path:ellipse(55% 100% at 50% 100%);
+}
+.hero-badge {
+  display:inline-block; background:rgba(255,255,255,0.15); color:#ffd166;
+  font-size:12px; font-weight:700; padding:5px 14px; border-radius:50px;
+  letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;
+  border:1px solid rgba(255,209,102,0.4);
+}
+.hero-titulo { font-family:'Playfair Display',serif; font-size:38px; font-weight:900; color:white; line-height:1.1; margin-bottom:10px; }
+.hero-titulo em { color:#ffd166; font-style:normal; }
+.hero-sub { font-size:15px; color:rgba(255,255,255,0.8); max-width:300px; margin:0 auto 24px; line-height:1.6; }
+.hero-producto {
+  width:180px; height:180px; border-radius:50%; background:var(--crema);
+  margin:0 auto 20px; display:flex; align-items:center; justify-content:center; font-size:80px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.25), 0 0 0 6px rgba(255,255,255,0.1);
+  animation:flotar 3s ease-in-out infinite;
+}
+@keyframes flotar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.hero-precio {
+  background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 20px; border-radius:50px; color:white; font-size:14px; font-weight:700;
+}
+.hero-precio .precio-num { font-size:22px; color:#ffd166; font-family:'Playfair Display',serif; }
+
+/* MAIN */
+main { max-width:520px; margin:0 auto; padding:32px 16px 100px; }
+.sec-titulo { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--azul-dark); margin-bottom:16px; }
+.sec-titulo span { color:var(--dorado); }
+.sep { height:40px; }
+
+/* BENEFICIOS */
+.beneficios-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:40px; }
+.beneficio-card {
+  background:white; border-radius:var(--radio); padding:18px 14px; text-align:center;
+  box-shadow:var(--sombra); border:1px solid var(--borde); transition:transform 0.2s;
+}
+.beneficio-card:hover { transform:translateY(-3px); }
+.beneficio-icono { font-size:32px; margin-bottom:8px; }
+.beneficio-titulo { font-size:13px; font-weight:800; color:var(--azul); margin-bottom:4px; }
+.beneficio-desc { font-size:12px; color:var(--texto-suave); line-height:1.4; }
+
+/* PRODUCTOS */
+.producto-card { background:white; border-radius:var(--radio); box-shadow:var(--sombra); border:1px solid var(--borde); overflow:hidden; margin-bottom:16px; }
+.producto-top { background:var(--azul-light); display:flex; align-items:center; gap:16px; padding:20px; }
+.producto-emoji { font-size:52px; }
+.producto-nombre { font-size:16px; font-weight:800; color:var(--azul-dark); }
+.producto-desc-short { font-size:13px; color:var(--texto-suave); margin-top:4px; line-height:1.4; }
+.producto-bottom { padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+.producto-precio-tag { background:var(--azul); color:white; padding:4px 14px; border-radius:50px; font-size:13px; font-weight:700; }
+.btn-pedir {
+  background:#25D366; color:white; border:none; border-radius:50px;
+  padding:10px 20px; font-size:14px; font-weight:700; cursor:pointer;
+  font-family:'Nunito',sans-serif; display:flex; align-items:center; gap:6px;
+  text-decoration:none; transition:transform 0.15s;
+}
+.btn-pedir:hover { background:#1ab955; transform:scale(1.04); }
+
+/* TESTIMONIOS */
+.testimonios { margin-bottom:40px; }
+.testimonio-card { background:white; border-radius:var(--radio); padding:18px; box-shadow:var(--sombra); border:1px solid var(--borde); margin-bottom:12px; }
+.testimonio-stars { color:#f59e0b; font-size:16px; margin-bottom:8px; }
+.testimonio-texto { font-size:14px; color:var(--texto-suave); line-height:1.5; font-style:italic; margin-bottom:10px; }
+.testimonio-autor { font-size:13px; font-weight:800; color:var(--azul); }
+
+/* CONTACTO */
+.contacto-box { background:var(--azul); border-radius:var(--radio); padding:28px 20px; text-align:center; margin-bottom:40px; }
+.contacto-titulo { font-family:'Playfair Display',serif; font-size:22px; color:white; font-weight:700; margin-bottom:8px; }
+.contacto-sub { font-size:13px; color:rgba(255,255,255,0.75); margin-bottom:20px; line-height:1.5; }
+.btn-wa-grande {
+  display:inline-flex; align-items:center; gap:10px;
+  background:#25D366; color:white; padding:14px 28px; border-radius:50px;
+  font-size:16px; font-weight:800; text-decoration:none; font-family:'Nunito',sans-serif;
+  transition:transform 0.15s; box-shadow:0 4px 16px rgba(37,211,102,0.35);
+}
+.btn-wa-grande:hover { transform:scale(1.04); }
+.contacto-tel { color:rgba(255,255,255,0.55); font-size:12px; margin-top:14px; }
+
+/* BANNER VIBRAS */
+.banner-vibras { background:var(--azul-dark); border-radius:var(--radio); padding:28px 20px; position:relative; overflow:hidden; }
+.banner-vibras::before { content:'✨'; position:absolute; right:-10px; top:-10px; font-size:80px; opacity:0.07; }
+.vbadge {
+  display:inline-block; background:rgba(255,209,102,0.15); border:1px solid rgba(255,209,102,0.4);
+  color:#ffd166; font-size:11px; font-weight:700; padding:4px 12px; border-radius:50px;
+  letter-spacing:0.5px; text-transform:uppercase; margin-bottom:14px;
+}
+.banner-vibras-titulo { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:white; line-height:1.3; margin-bottom:10px; }
+.banner-vibras-titulo em { color:#ffd166; font-style:normal; }
+.banner-vibras-desc { font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6; margin-bottom:20px; }
+.servicios-list { list-style:none; margin-bottom:20px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.servicios-list li {
+  font-size:12px; color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.07);
+  border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:6px; font-weight:600;
+}
+.servicios-list li::before { content:'✓'; color:#ffd166; font-weight:900; }
+.btn-vibras {
+  display:inline-flex; align-items:center; gap:8px; background:#ffd166; color:var(--azul-dark);
+  padding:13px 24px; border-radius:50px; font-size:14px; font-weight:800;
+  text-decoration:none; font-family:'Nunito',sans-serif; transition:transform 0.15s;
+}
+.btn-vibras:hover { transform:scale(1.04); }
+
+/* FOOTER */
+footer { background:var(--azul-dark); padding:20px; text-align:center; }
+.footer-brand { font-family:'Playfair Display',serif; font-size:16px; color:white; font-weight:700; margin-bottom:6px; }
+.footer-slogan { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:10px; }
+.footer-dev { font-size:11px; color:rgba(255,255,255,0.35); line-height:1.5; }
+
+/* BOTÓN FLOTANTE */
+.wa-float {
+  position:fixed; bottom:24px; right:20px; z-index:500;
+  background:#25D366; color:white; width:58px; height:58px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:28px;
+  text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  animation:pulse-wa 2.5s infinite; transition:transform 0.2s;
+}
+.wa-float:hover { transform:scale(1.1); }
+@keyframes pulse-wa { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45)} 50%{box-shadow:0 4px 30px rgba(37,211,102,0.7), 0 0 0 12px rgba(37,211,102,0.1)} }
+
+/* ANIMACIONES SCROLL */
+.fade-in { opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width:380px) {
+  .hero-titulo { font-size:32px; }
+  .servicios-list { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">DB</div>
+  <div class="splash-titulo">Doña Brilla</div>
+  <div class="splash-sub">Brillar nunca fue tan fácil ✨</div>
+  <div class="splash-dev">Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-logo">Doña <span>Brilla</span></div>
+    <a href="https://wa.me/573147441319?text=Hola%20Doña%20Brilla,%20quiero%20pedir%20un%20producto%20🧹" target="_blank" class="btn-wa-header">💬 Pedir ya</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">⭐ Producto artesanal colombiano</div>
+  <div class="hero-producto">🫙</div>
+  <div class="hero-titulo">Brillar nunca fue<br><em>tan fácil</em></div>
+  <div class="hero-sub">Crema limpiadora multiusos para ollas, pisos y todas las superficies de tu hogar</div>
+  <div class="hero-precio">Tarro 500g • <span class="precio-num">Pide por WhatsApp</span></div>
+</section>
+
+<!-- MAIN -->
+<main>
+  <div class="sep"></div>
+  <h2 class="sec-titulo fade-in">¿Por qué <span>Doña Brilla?</span></h2>
+  <div class="beneficios-grid">
+    <div class="beneficio-card fade-in"><div class="beneficio-icono">✨</div><div class="beneficio-titulo">Brillo real</div><div class="beneficio-desc">Resultados visibles desde la primera pasada</div></div>
+    <div class="beneficio-card fade-in"><div class="beneficio-icono">🌿</div><div class="beneficio-titulo">Fórmula suave</div><div class="beneficio-desc">No raya ni maltrata las superficies</div></div>
+    <div class="beneficio-card fade-in"><div class="beneficio-icono">💰</div><div class="beneficio-titulo">Precio justo</div><div class="beneficio-desc">Calidad artesanal sin pagar marca grande</div></div>
+    <div class="beneficio-card fade-in"><div class="beneficio-icono">🚚</div><div class="beneficio-titulo">Envío local</div><div class="beneficio-desc">Domicilio en Caucasia y zona</div></div>
+  </div>
+
+  <h2 class="sec-titulo fade-in">Nuestros <span>productos</span></h2>
+
+  <div class="producto-card fade-in">
+    <div class="producto-top">
+      <div class="producto-emoji">🫙</div>
+      <div>
+        <div class="producto-nombre">Crema Doña Brilla Original</div>
+        <div class="producto-desc-short">Para ollas, lavaplatos, azulejos y pisos. Limpia, brilla y desinfecta en un solo paso.</div>
+      </div>
+    </div>
+    <div class="producto-bottom">
+      <span class="producto-precio-tag">Tarro 500g</span>
+      <a href="https://wa.me/573147441319?text=Hola!%20Quiero%20pedir%20Crema%20Doña%20Brilla%20Original%20🫙" target="_blank" class="btn-pedir">💬 Pedir</a>
+    </div>
+  </div>
+
+  <div class="producto-card fade-in">
+    <div class="producto-top">
+      <div class="producto-emoji">🪣</div>
+      <div>
+        <div class="producto-nombre">Presentación Mayorista</div>
+        <div class="producto-desc-short">Cubo de 3 kg ideal para tiendas, restaurantes y negocios. Precio especial por volumen.</div>
+      </div>
+    </div>
+    <div class="producto-bottom">
+      <span class="producto-precio-tag">Cubo 3 kg</span>
+      <a href="https://wa.me/573147441319?text=Hola!%20Me%20interesa%20la%20presentación%20mayorista%20🪣" target="_blank" class="btn-pedir">💬 Pedir</a>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <h2 class="sec-titulo fade-in">Lo que dicen <span>nuestras clientas</span></h2>
+  <div class="testimonios">
+    <div class="testimonio-card fade-in">
+      <div class="testimonio-stars">★★★★★</div>
+      <div class="testimonio-texto">"Mis ollas quedaron como nuevas, llevaba años buscando algo que funcionara de verdad. ¡Doña Brilla es lo mejor!"</div>
+      <div class="testimonio-autor">— Carmen R., Caucasia</div>
+    </div>
+    <div class="testimonio-card fade-in">
+      <div class="testimonio-stars">★★★★★</div>
+      <div class="testimonio-texto">"Lo uso en el restaurante para todo. El piso, la cocina, el mesón. Rinde muchísimo y el olor es agradable."</div>
+      <div class="testimonio-autor">— Luz Marina T., Restaurante El Sabor</div>
+    </div>
+    <div class="testimonio-card fade-in">
+      <div class="testimonio-stars">★★★★☆</div>
+      <div class="testimonio-texto">"La entrega fue rapidísima y el producto cumple todo lo que promete. Sigo pidiendo cada mes."</div>
+      <div class="testimonio-autor">— Patricia V., Montelíbano</div>
+    </div>
+  </div>
+
+  <div class="contacto-box fade-in">
+    <div class="contacto-titulo">¿Lista para brillar? ✨</div>
+    <div class="contacto-sub">Escríbenos al WhatsApp y te asesoramos. Envíos a toda la región del Bajo Cauca.</div>
+    <a href="https://wa.me/573147441319?text=Hola%20Doña%20Brilla!%20Quiero%20hacer%20un%20pedido%20🧹✨" target="_blank" class="btn-wa-grande">📱 Escribir por WhatsApp</a>
+    <div class="contacto-tel">📞 314 744 1319 • Caucasia, Antioquia</div>
+  </div>
+
+  <!-- BANNER VIBRAS POSITIVAS HM -->
+  <div class="banner-vibras fade-in">
+    <div class="vbadge">🚀 Tú también puedes tener esto</div>
+    <div class="banner-vibras-titulo">¿Tu negocio merece su propia <em>presencia digital?</em></div>
+    <div class="banner-vibras-desc">Esta app fue creada por <strong style="color:#ffd166">Vibras Positivas HM</strong>, la empresa que está democratizando la digitalización de los negocios del Bajo Cauca y la región. Desde $0 hasta presencia profesional completa.</div>
+    <ul class="servicios-list">
+      <li>Tarjeta digital</li>
+      <li>Catálogo online</li>
+      <li>PWA con pedidos</li>
+      <li>Dominio propio</li>
+      <li>WhatsApp integrado</li>
+      <li>Instalable al cel</li>
+    </ul>
+    <a href="https://wa.me/573117700431?text=Hola!%20Vi%20la%20app%20de%20Doña%20Brilla%20y%20quiero%20una%20para%20mi%20negocio%20💼✨" target="_blank" class="btn-vibras">💼 Quiero mi app — Vibras Positivas HM</a>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Doña Brilla</div>
+  <div class="footer-slogan">Brillar nunca fue tan fácil ✨</div>
+  <div class="footer-dev">Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados<br>vibraspositivashm.com • +57 311 770 0431</div>
+</footer>
+
+<!-- BOTÓN FLOTANTE WA -->
+<a href="https://wa.me/573147441319?text=Hola%20Doña%20Brilla!%20Quiero%20hacer%20un%20pedido%20🧹" target="_blank" class="wa-float" title="Pedir por WhatsApp">💬</a>
+
+<script>
+// Splash
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => document.getElementById('splash').remove(), 700);
+  }, 2000);
+});
+
+// Animaciones scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// PWA inline manifest + SW
+const manifest = {
+  name: "Doña Brilla", short_name: "Doña Brilla",
+  description: "Brillar nunca fue tan fácil",
+  start_url: "/", display: "standalone",
+  background_color: "#1a4b8c", theme_color: "#1a4b8c"
+};
+const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+const link = document.createElement('link');
+link.rel = 'manifest'; link.href = URL.createObjectURL(blob);
+document.head.appendChild(link);
+
+// Service Worker inline
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE='donabrilla-v1';
+    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/']))));
+    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+  `;
+  const swBlob = new Blob([swCode], {type:'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+}
+</script>
+</body>
+</html>
